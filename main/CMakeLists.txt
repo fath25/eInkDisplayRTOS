@@ -1,0 +1,24 @@
+idf_component_register(
+    SRCS
+        "main.c"
+        "tasks/display_task.c"
+        "tasks/clock_task.c"
+        "tasks/weather_task.c"
+        "tasks/calendar_task.c"
+        "tasks/nvs_config.c"
+        "tasks/config_server_task.c"
+    INCLUDE_DIRS
+        "include"
+    REQUIRES
+        epd_hal
+        epd_7in5_v2
+        epd_paint
+        freertos
+        esp_common
+        nvs_flash
+        esp_wifi
+        esp_http_server
+        esp_timer
+        esp_netif
+        esp_event
+)

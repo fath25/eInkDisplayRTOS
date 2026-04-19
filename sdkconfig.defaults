@@ -1,0 +1,6 @@
+# Custom partition table (includes nvs_keys partition for NVS encryption)
+CONFIG_PARTITION_TABLE_CUSTOM=y
+CONFIG_PARTITION_TABLE_CUSTOM_FILENAME="partitions.csv"
+
+# Enable NVS encryption
+CONFIG_NVS_ENCRYPTION=y

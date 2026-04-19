@@ -1,0 +1,10 @@
+# Partition table for eInk Display project
+#
+# nvs_keys holds the AES-XTS key used to encrypt the nvs partition.
+# On first boot nvs_config_init() generates a random key and writes it here.
+#
+# Name,     Type,  SubType,   Offset,   Size
+nvs,        data,  nvs,       0x9000,   0x6000
+nvs_keys,   data,  nvs_keys,  0xF000,   0x1000
+phy_init,   data,  phy,       0x10000,  0x1000
+factory,    app,   factory,   0x20000,  0x180000

@@ -1,0 +1,100 @@
+# Doxyfile for eInk Digital Signage — ESP32-C3
+# Generate docs: doxygen Doxyfile
+# Output:        docs/html/index.html
+
+#---------------------------------------------------------------------------
+# Project
+#---------------------------------------------------------------------------
+PROJECT_NAME           = "eInk Digital Signage"
+PROJECT_BRIEF          = "ESP32-C3 · FreeRTOS · Waveshare 7.5\" V2 e-ink display"
+PROJECT_NUMBER         = 1.0
+OUTPUT_DIRECTORY       = docs
+
+#---------------------------------------------------------------------------
+# Input
+#---------------------------------------------------------------------------
+INPUT                  = main/include \
+                         main/tasks \
+                         main/main.c \
+                         components/epd_hal/include \
+                         components/epd_7in5_v2/include \
+                         components/epd_paint/include
+RECURSIVE              = NO
+FILE_PATTERNS          = *.c *.h
+EXCLUDE_PATTERNS       = */build/* \
+                         */managed_components/*
+
+#---------------------------------------------------------------------------
+# Extraction
+#---------------------------------------------------------------------------
+EXTRACT_ALL            = YES
+EXTRACT_PRIVATE        = NO
+EXTRACT_STATIC         = YES
+HIDE_UNDOC_MEMBERS     = NO
+HIDE_UNDOC_CLASSES     = NO
+INTERNAL_DOCS          = NO
+STRIP_FROM_PATH        = .
+
+#---------------------------------------------------------------------------
+# Build
+#---------------------------------------------------------------------------
+OPTIMIZE_OUTPUT_FOR_C  = YES
+TYPEDEF_HIDES_STRUCT   = YES
+SORT_MEMBER_DOCS       = NO
+
+#---------------------------------------------------------------------------
+# Output — HTML only
+#---------------------------------------------------------------------------
+GENERATE_HTML          = YES
+HTML_OUTPUT            = html
+HTML_COLORSTYLE        = LIGHT
+GENERATE_LATEX         = NO
+GENERATE_MAN           = NO
+GENERATE_RTF           = NO
+GENERATE_XML           = NO
+
+#---------------------------------------------------------------------------
+# Source browsing
+#---------------------------------------------------------------------------
+SOURCE_BROWSER         = YES
+INLINE_SOURCES         = NO
+REFERENCED_BY_RELATION = YES
+REFERENCES_RELATION    = YES
+
+#---------------------------------------------------------------------------
+# Graphs (requires Graphviz)
+#---------------------------------------------------------------------------
+HAVE_DOT               = YES
+DOT_NUM_THREADS        = 0
+CALL_GRAPH             = YES
+CALLER_GRAPH           = YES
+INCLUDE_GRAPH          = YES
+INCLUDED_BY_GRAPH      = YES
+DOT_IMAGE_FORMAT       = svg
+INTERACTIVE_SVG        = YES
+DOT_GRAPH_MAX_NODES    = 50
+MAX_DOT_GRAPH_DEPTH    = 3
+
+#---------------------------------------------------------------------------
+# Preprocessor — expose ESP-IDF macros used in headers
+#---------------------------------------------------------------------------
+ENABLE_PREPROCESSING   = YES
+MACRO_EXPANSION        = YES
+EXPAND_ONLY_PREDEF     = YES
+PREDEFINED             = ESP_OK=0 \
+                         CONFIG_EPD_MOSI_PIN=7 \
+                         CONFIG_EPD_CLK_PIN=6 \
+                         CONFIG_EPD_CS_PIN=10 \
+                         CONFIG_EPD_DC_PIN=4 \
+                         CONFIG_EPD_RST_PIN=5 \
+                         CONFIG_EPD_BUSY_PIN=9 \
+                         "__cplusplus="
+
+#---------------------------------------------------------------------------
+# Warnings
+#---------------------------------------------------------------------------
+QUIET                  = NO
+WARNINGS               = YES
+WARN_IF_UNDOCUMENTED   = YES
+WARN_IF_DOC_ERROR      = YES
+WARN_NO_PARAMDOC       = NO

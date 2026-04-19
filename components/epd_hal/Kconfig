@@ -1,0 +1,43 @@
+menu "EPD HAL - Pin Configuration"
+
+    config EPD_MOSI_PIN
+        int "SPI MOSI GPIO number"
+        default 7
+        range 0 21
+        help
+            GPIO connected to the display MOSI (DIN) pin.
+            Valid range for ESP32-C3: 0-21.
+
+    config EPD_CLK_PIN
+        int "SPI Clock GPIO number"
+        default 6
+        range 0 21
+
+    config EPD_CS_PIN
+        int "SPI CS GPIO number"
+        default 10
+        range 0 21
+        help
+            Chip-select is toggled manually so that the DC pin can be
+            changed between command and data bytes on the same bus.
+
+    config EPD_DC_PIN
+        int "Data/Command GPIO number"
+        default 4
+        range 0 21
+        help
+            High = data byte, Low = command byte.
+
+    config EPD_RST_PIN
+        int "Reset GPIO number"
+        default 5
+        range 0 21
+
+    config EPD_BUSY_PIN
+        int "Busy GPIO number"
+        default 9
+        range 0 21
+        help
+            The display holds this pin HIGH while it is busy refreshing.
+
+endmenu
